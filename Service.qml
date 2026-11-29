@@ -15,9 +15,6 @@ Item {
     id: tracker
     command: ["python3", root.helper, "track"]
     running: true
-    onExited: function(code) {
-      console.warn("taotan.apptime: tracker exited with", code, "- retrying shortly")
-    }
   }
 
   Timer {
