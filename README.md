@@ -6,7 +6,7 @@ Omarchy / Quickshell 插件：记录每个应用的使用时长，在 bar 上显
 
 - bar 图标显示今日总时长；点击弹出面板。
 - 面板可切换「今日 / 本周 / 总时长」，按应用排序列出使用时间和占比。
-- 每分钟采样焦点窗口（Hyprland `hyprctl activewindow -j`），按天写入 `~/.local/state/taotan.apptime/usage.json`，保留最近 60 天。
+- 每秒采样焦点窗口（Hyprland `hyprctl activewindow -j`），按天写入 `~/.local/state/taotan.apptime/usage.json`，保留最近 60 天。
 - 22:00–07:00（可配置）自动调用 `omarchy-system-lock` 锁屏。解锁后默认 60 秒内会重新锁上；家长输入密码后放行至 07:00。
 - 家长密码使用 PBKDF2-HMAC-SHA256 + 随机盐保存，不保存明文。面板输入密码时通过 stdin 传递，不进入进程列表。
 
