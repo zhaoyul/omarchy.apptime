@@ -214,8 +214,11 @@ def active_app() -> str:
         info = json.loads(result.stdout)
         if not isinstance(info, dict) or not info.get("mapped", True):
             return ""
-        app_id = clean_name(info.get("class") or info.get("initialClass") or "")
-        if app_id.lower() in IGNORED_CLASSES:
+        raw = info.get("class") or info.get("initialClass") or ""
+        app_id = clean_name(raw)
+        # clean_name() maps an empty/stale class to "unknown"; that is not an
+        # app and must not be given any seconds (desktop, overview, etc.).
+        if not raw.strip() or app_id == "unknown" or app_id.lower() in IGNORED_CLASSES:
             return ""
         return app_id
     except (OSError, ValueError, subprocess.SubprocessError):

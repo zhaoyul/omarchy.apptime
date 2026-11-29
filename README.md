@@ -71,6 +71,16 @@ python3 ~/.config/omarchy/plugins/taotan.apptime/app_time.py report week
 python3 ~/.config/omarchy/plugins/taotan.apptime/app_time.py report all
 ```
 
+## 统计口径与误差
+
+- 归属依据：每秒读取 `hyprctl activewindow -j` 的 `class`（WM_CLASS，必要时回退到 `initialClass`），把这一秒记给**当时有焦点的窗口**。不是按进程名，也不是按窗口标题。
+- 名称：`foot`/`alacritty`/`kitty`/`ghostty` 统一显示为「Terminal」；其余按 `class` 做映射和美化。同一 class 的多个窗口会合并。
+- 不计入：锁屏、没有焦点窗口（桌面/总览）、`rofi`、Quickshell 面板等覆盖层。空 class 的时间会被直接丢弃，不会记成 `unknown`。
+- 误差：窗口切换时最多约 1 秒会归给切换前或切换后的应用；系统休眠/进程被卡顿时，单次采样最多记 5 秒，会少算。每 10 秒写盘一次，异常退出最多丢 10 秒。
+- 多显示器：Hyprland 只有「当前焦点窗口」的概念，另一块屏幕上没有焦点的应用不会被记录。
+- 后台运行的应用（如音乐播放器）不算时间；窗口有焦点但人在发呆仍会算作该应用的使用时间。
+- 「总时长」实际是**最近保留的 60 天**（超过 60 天的记录会被清理），不是安装以来的永久累计。
+
 ## 重要：这不是安全边界
 
 插件运行在用户自己的会话里，懂技术的孩子仍可以停用插件、结束进程、切换到 TTY，或从 Live USB 启动。它适合「提醒 + 日常约束」，不适合作为真正的家长控制安全机制。真正的强制需要独立的用户账户、root 权限的定时器和固件/系统密码隔离。
