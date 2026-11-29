@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "taotan.apptime",
+  "name": "App Time & Curfew",
+  "version": "1.0.0",
+  "author": "taotan",
+  "description": "Tracks per-app usage time with daily/weekly/all-time stats and enforces a nightly curfew with a parent override code.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "App time",
+    "description": "Today's total time with per-app ranking and curfew controls",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
